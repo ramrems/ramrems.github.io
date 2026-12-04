@@ -1,6 +1,7 @@
-# SözKedisi
+# ramrems.github.io
 
-SözKedisi oyununun gizlilik politikası ve hesap silme sayfaları (GitHub Pages).
+GitHub Pages sitesi.
 
-- [Gizlilik politikası](gizlilik-politikasi.html)
-- [Hesap silme](hesap-silme.html)
+- `SozKedisi/`: SözKedisi oyununun sayfaları: gizlilik politikası, hesap silme, davet bağlantıları (`katil.html`).
+- `app-ads.txt`: AdMob yayıncı doğrulaması; sitenin kökünde durmalı.
+- `SozKedisi-privacy/`: eski adresler (depo adı değişmeden önceki) yeni sayfalara yönlenir.

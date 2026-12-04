@@ -32,7 +32,13 @@
   var play = 'https://play.google.com/store/apps/details?id=com.ramrems.sozkedisi';
   var host = room ? 'join' : 'friend';
   var code = room || friend;
-  if (room) {
+  if (room && room.length === 6) {
+    // Six characters: a group challenge (December 2026).
+    document.getElementById('title').textContent = 'SözKedisi grup yarışmasına davet edildiniz';
+    document.getElementById('label').textContent = 'Grup kodu:';
+    document.getElementById('open').textContent = 'Uygulamada aç ve yarışmaya katıl';
+    document.getElementById('help').innerHTML = 'Uygulama yüklü değilse önce indirin. Sonra bu bağlantıya yeniden dokunun ya da uygulamada <b>Grup yarışması → Kodla katıl</b> deyip kodu yazın.';
+  } else if (room) {
     document.getElementById('title').textContent = 'SözKedisi odasına davet edildiniz';
     document.getElementById('label').textContent = 'Oda kodu:';
     document.getElementById('open').textContent = 'Uygulamada aç ve odaya katıl';
