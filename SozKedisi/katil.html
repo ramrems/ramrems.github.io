@@ -61,13 +61,31 @@
     document.getElementById('help').innerHTML = 'Uygulama yüklü değilse ya da eskiyse önce Google Play\'den indirin veya güncelleyin, sonra bu bağlantıya yeniden dokunun.';
     code = '90 saniye';
     target = 'sprint/?hizli=' + sprint + '&p=' + score + '&ad=' + encodeURIComponent(who === 'Arkadaşınız' ? '' : who);
+  } else if (params.has('gunluk')) {
+    // A shared daily result (1.3.4): opens today's challenge.
+    document.getElementById('title').textContent = 'SözKedisi Günün meydan okuması';
+    document.getElementById('label').textContent = 'Her gün aynı 3 kural, herkes için';
+    document.getElementById('open').textContent = 'Uygulamada aç ve oyna';
+    document.getElementById('help').innerHTML = 'Uygulama yüklü değilse önce Google Play\'den indirin.';
+    code = 'Bugün';
+    target = 'daily';
+  } else if (params.has('ac')) {
+    // Any other shared result (1.3.4): opens the app.
+    document.getElementById('title').textContent = 'SözKedisi: kelime oyunu ve İsim-Şehir';
+    document.getElementById('label').textContent = '';
+    document.getElementById('open').textContent = 'Uygulamada aç';
+    document.getElementById('help').innerHTML = 'Uygulama yüklü değilse önce Google Play\'den indirin.';
+    code = 'SözKedisi';
+    target = 'open';
   } else if (code) {
     target = host + '/' + code;
   }
   document.getElementById('code').textContent = code || '-';
   var link = document.getElementById('open');
   if (/android/i.test(navigator.userAgent) && target) {
-    link.href = 'intent://' + target + '#Intent;scheme=sozkedisi;package=com.ramrems.sozkedisi;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    // No package (1.3.4): whichever installed SözKedisi knows the link opens it, the test
+    // build too; with none, the browser goes on to Google Play.
+    link.href = 'intent://' + target + '#Intent;scheme=sozkedisi;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
     setTimeout(function () { location.href = link.href; }, 300);
   } else {
     link.href = play;
