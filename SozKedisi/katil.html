@@ -48,10 +48,26 @@
     document.getElementById('open').textContent = 'Uygulamada aç ve arkadaş ol';
     document.getElementById('help').innerHTML = 'Uygulama yüklü değilse önce indirin. Sonra bu bağlantıya yeniden dokunun ya da uygulamada <b>Ben → Arkadaşlar</b> bölümüne kodu yazın.';
   }
+  // ?hizli=<rules>&p=<score>&ad=<name> (1.3.4): a shared quick game, opened with the
+  // same rules through sozkedisi://sprint/?hizli=… (older apps go to Google Play).
+  var sprint = (params.get('hizli') || '').replace(/[^A-Za-z0-9_.~]/g, '');
+  var target = null;
+  if (sprint) {
+    var who = (params.get('ad') || '').slice(0, 20) || 'Arkadaşınız';
+    var score = parseInt(params.get('p') || '0', 10) || 0;
+    document.getElementById('title').textContent = 'SözKedisi Hızlı oyun: ' + who + ' ' + score + ' puan yaptı';
+    document.getElementById('label').textContent = 'Aynı kurallarla geçebilir misiniz?';
+    document.getElementById('open').textContent = 'Uygulamada aç ve oyna';
+    document.getElementById('help').innerHTML = 'Uygulama yüklü değilse ya da eskiyse önce Google Play\'den indirin veya güncelleyin, sonra bu bağlantıya yeniden dokunun.';
+    code = '90 saniye';
+    target = 'sprint/?hizli=' + sprint + '&p=' + score + '&ad=' + encodeURIComponent(who === 'Arkadaşınız' ? '' : who);
+  } else if (code) {
+    target = host + '/' + code;
+  }
   document.getElementById('code').textContent = code || '-';
   var link = document.getElementById('open');
-  if (/android/i.test(navigator.userAgent) && code) {
-    link.href = 'intent://' + host + '/' + code + '#Intent;scheme=sozkedisi;package=com.ramrems.sozkedisi;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  if (/android/i.test(navigator.userAgent) && target) {
+    link.href = 'intent://' + target + '#Intent;scheme=sozkedisi;package=com.ramrems.sozkedisi;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
     setTimeout(function () { location.href = link.href; }, 300);
   } else {
     link.href = play;
